@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bol Hisaab - Bolne Wala Calculator</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f4f8ff;text-align:center;padding:20px}
+  .logo{font-size:34px;font-weight:bold;color:#0b3d91}
+  .logo span{color:#16a34a}
+  .tag{color:#555;margin:6px 0 20px;font-size:18px}
+  .total{background:#0b3d91;color:#fff;border-radius:20px;padding:18px;margin:0 auto 25px;max-width:400px}
+  .total small{font-size:16px}
+  .total h1{font-size:48px}
+  #mic{width:190px;height:190px;border-radius:50%;border:none;background:#16a34a;color:#fff;font-size:34px;font-weight:bold;cursor:pointer;box-shadow:0 10px 25px rgba(22,163,74,.4)}
+  #mic.listening{background:#f97316;transform:scale(1.05)}
+  #suna{font-size:22px;margin:22px 0 8px;color:#333;min-height:30px}
+  #jawab{font-size:32px;font-weight:bold;color:#0b3d91;min-height:42px}
+  .list{max-width:400px;margin:25px auto;text-align:left}
+  .item{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:10px;font-size:20px;display:flex;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .hint{color:#777;font-size:15px;margin-top:15px;line-height:1.7}
+  button.small{margin-top:15px;padding:12px 22px;border:none;border-radius:30px;background:#e2e8f0;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="logo">🎤 Bol <span>Hisaab</span></div>
+<p class="tag">Type mat karo, bas bolo</p>
+
+<div class="total"><small>Aaj ka Total</small><h1 id="total">₹0</h1></div>
+
+<button id="mic">🎤<br>Bolo</button>
+
+<p id="suna">Button dabao aur bolo...</p>
+<p id="jawab"></p>
+
+<div class="list" id="list"></div>
+<button class="small" onclick="saafKaro()">🗑️ Hisaab Saaf Karo</button>
+
+<p class="hint">
+Bolke dekho:<br>
+"Paanch sau aur teen sau jodo"<br>
+"Hazaar me se chaar sau gaye"<br>
+"Do sau guna paanch"<br>
+"Total kitna hai"
+</p>
+
+<script>
+let total = Number(localStorage.getItem("bolTotal") || 0);
+let history = JSON.parse(localStorage.getItem("bolHistory") || "[]");
+
+const shabd = {"shunya":0,"ek":1,"do":2,"teen":3,"chaar":4,"char":4,"paanch":5,"panch":5,"chhe":6,"chhah":6,"saat":7,"aath":8,"nau":9,"das":10,"gyarah":11,"barah":12,"terah":13,"chaudah":14,"pandrah":15,"solah":16,"satrah":17,"atharah":18,"unnees":19,"bees":20,"pachees":25,"tees":30,"chaalees":40,"pachaas":50,"saath":60,"sattar":70,"assi":80,"nabbe":90,"sau":100,"hazaar":1000,"hazar":1000,"lakh":100000,
+"शून्य":0,"एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"बीस":20,"तीस":30,"चालीस":40,"पचास":50,"साठ":60,"सत्तर":70,"अस्सी":80,"नब्बे":90,"सौ":100,"हजार":1000,"हज़ार":1000,"लाख":100000};
+
+function numberNikalo(text){
+  text = text.toLowerCase().replace(/,/g,"");
+  let nums = [];
+  let digit = text.match(/\d+(\.\d+)?/g);
+  if(digit) return digit.map(Number);
+  let words = text.split(/\s+/), current = 0, mila = false;
+  for(let w of words){
+    if(shabd[w] !== undefined){
+      mila = true;
+      if(shabd[w] >= 100){ current = (current || 1) * shabd[w]; }
+      else current += shabd[w];
+    } else if(mila){
+      nums.push(current); current = 0; mila = false;
+    }
+  }
+  if(mila) nums.push(current);
+  return nums;
+}
+
+function bolo(text){
+  document.getElementById("jawab").innerText = text;
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = "hi-IN"; u.rate = 0.95;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+function dikhao(){
+  document.getElementById("total").innerText = "₹" + total;
+  document.getElementById("list").innerHTML =
+    history.slice().reverse().map(h =>
+      `<div class="item"><span>${h.text}</span><b>₹${h.result}</b></div>`).join("");
+  localStorage.setItem("bolTotal", total);
+  localStorage.setItem("bolHistory", JSON.stringify(history));
+}
+
+function hisaab(text){
+  document.getElementById("suna").innerText = "Tumne bola: " + text;
+  let t = text.toLowerCase();
+  let n = numberNikalo(t);
+
+  if(t.includes("total") || t.includes("कुल") || t.includes("kitna hai")){
+    bolo("Aaj ka total " + total + " rupaye hai"); return;
+  }
+  if(n.length < 2){ bolo("Samajh nahi aaya, dobara bolo"); return; }
+
+  let a = n[0], b = n[1], result, jawab;
+  if(t.includes("guna") || t.includes("गुणा") || t.includes("x") || t.includes("*")){
+    result = a * b; jawab = a + " guna " + b + " barabar " + result;
+  } else if(t.includes("bhaag") || t.includes("भाग") || t.includes("divide")){
+    result = Math.round((a / b) * 100) / 100; jawab = a + " bhaag " + b + " barabar " + result;
+  } else if(t.includes("gaye") || t.includes("ghata") || t.includes("minus") || t.includes("कम") || t.includes("गए") || t.includes("me se") || t.includes("में से")){
+    result = a - b; jawab = result + " bache";
+  } else {
+    result = a + b; jawab = result + " ho gaye";
+  }
+  total += result;
+  history.push({text: text, result: result});
+  dikhao(); bolo(jawab);
+}
+
+function saafKaro(){
+  total = 0; history = []; dikhao(); bolo("Hisaab saaf ho gaya");
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = document.getElementById("mic");
+if(!SR){
+  document.getElementById("suna").innerText = "Ye browser bolna nahi sun sakta, Chrome me kholo";
+} else {
+  const rec = new SR();
+  rec.lang = "hi-IN"; rec.interimResults = false;
+  micBtn.onclick = () => { rec.start(); micBtn.classList.add("listening"); micBtn.innerHTML = "👂<br>Sun raha hu"; };
+  rec.onresult = e => hisaab(e.results[0][0].transcript);
+  rec.onend = () => { micBtn.classList.remove("listening"); micBtn.innerHTML = "🎤<br>Bolo"; };
+  rec.onerror = () => bolo("Awaaz saaf nahi aayi, dobara bolo");
+}
+dikhao();
+</script>
+</body>
+</html>
