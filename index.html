@@ -6,27 +6,41 @@
 <title>Bol Hisaab</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#2e1065 0%,#7c2d92 32%,#fff7ed 32.2%);overflow:hidden}
-header{color:#fff;text-align:center;padding:16px 10px 8px}
-header h1{font-size:32px}
-header h1 span{color:#fbbf24}
-header p{font-size:15px;opacity:.92}
-.card{background:#fff;width:92%;max-width:420px;margin:8px auto 0;border-radius:22px;padding:13px;box-shadow:0 12px 28px rgba(46,16,101,.25);text-align:center}
-.card small{color:#666;font-size:14px}
-.card h2{font-size:42px;color:#581c87;line-height:1.1}
-#mic{width:145px;height:145px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#fb923c,#db2777);color:#fff;font-size:29px;font-weight:bold;margin:16px auto 6px;display:block;cursor:pointer;box-shadow:0 0 0 12px rgba(219,39,119,.16),0 14px 28px rgba(219,39,119,.4);flex-shrink:0}
-#mic.listening{background:radial-gradient(circle at 35% 30%,#a855f7,#581c87);box-shadow:0 0 0 12px rgba(168,85,247,.22)}
+body{height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#042f2e 0%,#0f766e 30%,#fefce8 30.2%);overflow:hidden}
+header{color:#fff;text-align:center;padding:14px 10px 6px}
+header h1{font-size:31px}
+header h1 span{color:#facc15}
+header p{font-size:14px;opacity:.92}
+.card{background:#fff;width:92%;max-width:420px;margin:7px auto 0;border-radius:22px;padding:11px;box-shadow:0 12px 28px rgba(4,47,46,.28);text-align:center;border-bottom:5px solid #facc15}
+.card small{color:#666;font-size:13px}
+.card h2{font-size:38px;color:#042f2e;line-height:1.15;word-break:break-all}
+#mic{width:132px;height:132px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#fde047,#f59e0b);color:#422006;font-size:27px;font-weight:bold;margin:13px auto 5px;display:block;cursor:pointer;box-shadow:0 0 0 11px rgba(250,204,21,.22),0 14px 28px rgba(245,158,11,.45);flex-shrink:0}
+#mic.listening{background:radial-gradient(circle at 35% 30%,#2dd4bf,#0f766e);color:#fff;animation:phool 1s infinite}
+@keyframes phool{50%{transform:scale(1.06)}}
 #suna{text-align:center;font-size:17px;color:#444;min-height:23px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#jawab{text-align:center;font-size:30px;font-weight:bold;color:#581c87;min-height:38px;padding:0 10px}
-.chips{text-align:center;padding:4px 8px;white-space:nowrap;overflow-x:auto}
-.chip{display:inline-block;background:#fff;border:2px solid #f3e8ff;color:#581c87;padding:7px 12px;border-radius:30px;margin:3px;font-size:14px}
-.list{flex:1;min-height:0;width:92%;max-width:420px;margin:8px auto;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 8px 22px rgba(46,16,101,.12);display:flex;flex-direction:column}
-.list h3{color:#581c87;font-size:19px;margin-bottom:6px}
+#jawab{text-align:center;font-size:28px;font-weight:bold;color:#042f2e;min-height:36px;padding:0 10px}
+.typebox{display:flex;width:92%;max-width:420px;margin:4px auto;gap:8px}
+.typebox input{flex:1;padding:12px 15px;border:2px solid #ccfbf1;border-radius:30px;font-size:16px;outline:none;min-width:0}
+.typebox button{padding:12px 20px;border:none;border-radius:30px;background:#042f2e;color:#facc15;font-size:16px;cursor:pointer;font-weight:bold}
+.chips{text-align:center;padding:3px 8px;white-space:nowrap;overflow-x:auto}
+.chip{display:inline-block;background:#fff;border:2px solid #ccfbf1;color:#042f2e;padding:6px 11px;border-radius:30px;margin:3px;font-size:13px}
+.list{flex:1;min-height:0;width:92%;max-width:420px;margin:7px auto;background:#fff;border-radius:22px;padding:13px 18px;box-shadow:0 8px 22px rgba(4,47,46,.14);display:flex;flex-direction:column;cursor:pointer}
+.list h3{color:#042f2e;font-size:18px;margin-bottom:5px;display:flex;justify-content:space-between}
+.list h3 span{font-size:13px;color:#d97706}
 #items{overflow-y:auto;flex:1}
-.item{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #faf5ff;font-size:19px;text-transform:capitalize}
-.item b{color:#db2777}
-.khaali{color:#999;text-align:center;padding:14px;font-size:16px}
-#saaf{margin:0 auto 12px;padding:10px 24px;border:none;border-radius:30px;background:#fee2e2;color:#b91c1c;font-size:16px;cursor:pointer;flex-shrink:0}
+.item{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #f0fdfa;font-size:18px;text-transform:capitalize}
+.item b{color:#0f766e;white-space:nowrap}
+.khaali{color:#999;text-align:center;padding:13px;font-size:15px}
+.btns{text-align:center;margin-bottom:11px;flex-shrink:0}
+.btns button{padding:9px 18px;border:none;border-radius:30px;font-size:15px;cursor:pointer;margin:0 4px}
+#saaf{background:#fee2e2;color:#b91c1c}
+#undo{background:#fef9c3;color:#854d0e}
+#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10}
+#sheetBox{position:absolute;left:0;right:0;bottom:0;max-height:82dvh;background:#fff;border-radius:26px 26px 0 0;padding:20px;display:flex;flex-direction:column}
+#sheetBox h3{color:#042f2e;font-size:22px;display:flex;justify-content:space-between;margin-bottom:10px}
+#sheetBox h3 span{cursor:pointer;color:#d97706;font-size:17px}
+#sheetItems{overflow-y:auto}
+#sheetTotal{text-align:center;font-size:23px;font-weight:bold;color:#042f2e;padding-top:13px}
 </style>
 </head>
 <body>
@@ -45,25 +59,42 @@ header p{font-size:15px;opacity:.92}
 <p id="suna">Button dabao aur bolo...</p>
 <p id="jawab"></p>
 
+<div class="typebox">
+  <input id="typeInput" placeholder="Ya likho: 10 ka aalu 20 ki pyaaz">
+  <button onclick="typeHisaab()">Hisaab</button>
+</div>
+
 <div class="chips">
-  <span class="chip">🛒 10 ka aalu, 20 ki pyaaz</span>
+  <span class="chip">🛒 10 ka aalu 20 ki pyaaz 50 ki dhaniya</span>
   <span class="chip">➖ 1000 me se 400 gaye</span>
   <span class="chip">✖️ 25 guna 4</span>
   <span class="chip">➗ 100 bhaag 5</span>
   <span class="chip">💯 500 ka 10 percent</span>
-  <span class="chip">🧮 Total kitna hai</span>
+  <span class="chip">📋 List kholo</span>
 </div>
 
-<div class="list">
-  <h3>🧾 Aaj ka Hisaab</h3>
+<div class="list" onclick="listKholo()">
+  <h3>🧾 Aaj ka Hisaab <span>Touch karke dekho 👆</span></h3>
   <div id="items"><p class="khaali">Abhi kuch nahi hai, bolke shuru karo</p></div>
 </div>
 
-<button id="saaf" onclick="saafKaro()">🗑️ Hisaab Saaf Karo</button>
+<div class="btns">
+  <button id="undo" onclick="galatHatao()">↩️ Galat suna, hatao</button>
+  <button id="saaf" onclick="saafKaro()">🗑️ Saaf Karo</button>
+</div>
+
+<div id="sheet" onclick="if(event.target===this)listBand()">
+  <div id="sheetBox">
+    <h3>🧾 Pura Hisaab <span onclick="listBand()">✖ Band karo</span></h3>
+    <div id="sheetItems"></div>
+    <div id="sheetTotal"></div>
+  </div>
+</div>
 
 <script>
-let total = Number(localStorage.getItem("bolTotal3") || 0);
-let items = JSON.parse(localStorage.getItem("bolItems3") || "[]");
+let total = Number(localStorage.getItem("bolTotal6") || 0);
+let items = JSON.parse(localStorage.getItem("bolItems6") || "[]");
+const fmt = n => "₹" + Number(n).toLocaleString("en-IN");
 
 function hindiNumber(num){
   const w=["shunya","ek","do","teen","chaar","paanch","chhe","saat","aath","nau","das","gyarah","barah","terah","chaudah","pandrah","solah","satrah","atharah","unnees","bees","ikkees","baees","tees","chaubees","pachees","chhabbees","sattaees","atthaaees","untees","tees","iktees","battees","taintees","chauntees","paintees","chhattees","saintees","adtees","untaalees","chaalees","iktaalees","bayaalees","taintaalees","chavaalees","paitaalees","chhiyaalees","saintaalees","adtaalees","unchaas","pachaas","ikyaavan","baavan","tirpan","chauvan","pachpan","chhappan","sattaavan","atthaavan","unsath","saath","iksath","baasath","tirsath","chausath","painsath","chhiyaasath","sadsath","adsath","unhattar","sattar","ikhattar","bahattar","tihattar","chauhattar","pachhattar","chhihattar","sathattar","athhattar","unaasi","assi","ikyaasi","bayaasi","tiraasi","chauraasi","pachaasi","chhiyaasi","sattaasi","atthaasi","navaasi","nabbe","ikyaanve","baanve","tiraanve","chauraanve","pachaanve","chhiyaanve","sattaanve","atthaanve","ninyaanve"];
@@ -71,11 +102,13 @@ function hindiNumber(num){
   if(num < 100) return w[num];
   if(num < 1000) return w[Math.floor(num/100)] + " sau" + (num%100 ? " " + w[num%100] : "");
   if(num < 100000) return hindiNumber(Math.floor(num/1000)) + " hazaar" + (num%1000 ? " " + hindiNumber(num%1000) : "");
-  return hindiNumber(Math.floor(num/100000)) + " lakh" + (num%100000 ? " " + hindiNumber(num%100000) : "");
+  if(num < 10000000) return hindiNumber(Math.floor(num/100000)) + " lakh" + (num%100000 ? " " + hindiNumber(num%100000) : "");
+  return hindiNumber(Math.floor(num/10000000)) + " crore" + (num%10000000 ? " " + hindiNumber(num%10000000) : "");
 }
 
 function bolo(text){
   document.getElementById("jawab").innerText = text;
+  if(navigator.vibrate) navigator.vibrate(60);
   let awaaz = text.replace(/-?\d+(\.\d+)?/g, m => {
     let n = Number(m);
     return (n < 0 ? "minus " : "") + hindiNumber(n);
@@ -85,15 +118,82 @@ function bolo(text){
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 
-function dikhao(){
-  document.getElementById("total").innerText = "₹" + total;
-  document.getElementById("items").innerHTML = items.length
+function itemHTML(){
+  return items.length
     ? items.slice().reverse().map(i =>
-      `<div class="item"><span>${i.name}</span><b>₹${i.amount}</b></div>`).join("")
+      `<div class="item"><span>${i.name}</span><b>${fmt(i.amount)}</b></div>`).join("")
     : '<p class="khaali">Abhi kuch nahi hai, bolke shuru karo</p>';
-  localStorage.setItem("bolTotal3", total);
-  localStorage.setItem("bolItems3", JSON.stringify(items));
 }
+
+function dikhao(){
+  document.getElementById("total").innerText = fmt(total);
+  document.getElementById("items").innerHTML = itemHTML();
+  document.getElementById("sheetItems").innerHTML = itemHTML();
+  document.getElementById("sheetTotal").innerText = "Total: " + fmt(total);
+  localStorage.setItem("bolTotal6", total);
+  localStorage.setItem("bolItems6", JSON.stringify(items));
+}
+
+function listKholo(){ dikhao(); document.getElementById("sheet").style.display = "block"; }
+function listBand(){ document.getElementById("sheet").style.display = "none"; }
+function galatHatao(){
+  if(!items.length){ bolo("Hatane ko kuch hai hi nahi"); return; }
+  total -= items.pop().amount; dikhao(); bolo("Hata diya");
+}
+function saafKaro(){ total = 0; items = []; dikhao(); bolo("Hisaab saaf ho gaya"); }
+
+function saafText(t){
+  return t.toLowerCase()
+    .replace(/(\d),(?=\d)/g, "$1")
+    .replace(/करोड़|करोड|crores?/g, " crore ")
+    .replace(/लाख|lakhs?|lacs?/g, " lakh ")
+    .replace(/हजार|हज़ार|hazaar|hazar/g, " hazaar ")
+    .replace(/सौ/g, " sau ");
+}
+
+const shabdNum = {"shunya":0,"ek":1,"do":2,"teen":3,"chaar":4,"char":4,"paanch":5,"panch":5,"chhe":6,"saat":7,"aath":8,"nau":9,"das":10,"gyarah":11,"barah":12,"terah":13,"chaudah":14,"pandrah":15,"solah":16,"satrah":17,"atharah":18,"unnees":19,"bees":20,"ikkees":21,"baees":22,"tees":30,"chaubees":24,"pachees":25,"chhabbees":26,"sattaees":27,"atthaaees":28,"untees":29,"iktees":31,"battees":32,"taintees":33,"chauntees":34,"paintees":35,"chhattees":36,"saintees":37,"adtees":38,"untaalees":39,"chaalees":40,"iktaalees":41,"bayaalees":42,"taintaalees":43,"chavaalees":44,"paitaalees":45,"chhiyaalees":46,"saintaalees":47,"adtaalees":48,"unchaas":49,"pachaas":50,"pachas":50,"ikyaavan":51,"baavan":52,"tirpan":53,"chauvan":54,"pachpan":55,"chhappan":56,"sattaavan":57,"atthaavan":58,"unsath":59,"saath":60,"iksath":61,"baasath":62,"tirsath":63,"chausath":64,"painsath":65,"chhiyaasath":66,"sadsath":67,"adsath":68,"unhattar":69,"sattar":70,"ikhattar":71,"bahattar":72,"tihattar":73,"chauhattar":74,"pachhattar":75,"chhihattar":76,"sathattar":77,"athhattar":78,"unaasi":79,"assi":80,"ikyaasi":81,"bayaasi":82,"tiraasi":83,"chauraasi":84,"pachaasi":85,"chhiyaasi":86,"sattaasi":87,"atthaasi":88,"navaasi":89,"nabbe":90,"ikyaanve":91,"baanve":92,"tiraanve":93,"chauraanve":94,"pachaanve":95,"chhiyaanve":96,"sattaanve":97,"atthaanve":98,"ninyaanve":99,
+"एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"बीस":20,"तीस":30,"चालीस":40,"पचास":50,"साठ":60,"सत्तर":70,"अस्सी":80,"नब्बे":90};
+
+const gunaShabd = {"crore":10000000,"lakh":100000,"hazaar":1000,"sau":100};
+const faltu = new Set(["ka","ki","ke","rupaye","rupya","rs","kitna","hua","hai","jodo","jod","aur","plus","का","की","के","रुपये","कितना","हुआ","है","और"]);
+const numberHai = w => /^\d+(\.\d+)?$/.test(w) || shabdNum[w] !== undefined;
+const numberValue = w => /^\d/.test(w) ? Number(w) : shabdNum[w];
+
+// Jitne item bolo, sab nikalega: "10 ka aalu 20 ki pyaaz" ya "aalu 10 pyaaz 20"
+function itemNikalo(t){
+  let words = saafText(t).split(/[\s,]+/).filter(Boolean);
+  let mile = [], pehleNaam = [], i = 0;
+  while(i < words.length){
+    if(!numberHai(words[i])){
+      if(!faltu.has(words[i])) pehleNaam.push(words[i]);
+      i++; continue;
+    }
+    // amount banao: 50 crore, 2 lakh 50 hazaar, paanch sau
+    let amount = 0, lastGuna = Infinity;
+    while(i < words.length && numberHai(words[i])){
+      let val = numberValue(words[i]); i++;
+      if(i < words.length && gunaShabd[words[i]] && gunaShabd[words[i]] < lastGuna){
+        lastGuna = gunaShabd[words[i]];
+        amount += val * lastGuna; i++;
+        // agla hissa bhi isi amount ka hai kya? jaise 2 lakh 50 hazaar
+        if(!(i < words.length && numberHai(words[i]) &&
+             i+1 < words.length && gunaShabd[words[i+1]] && gunaShabd[words[i+1]] < lastGuna)) break;
+      } else { amount += val; break; }
+    }
+    // amount ke baad wala naam
+    let naam = [];
+    while(i < words.length && !numberHai(words[i])){
+      if(!faltu.has(words[i])) naam.push(words[i]);
+      i++;
+      if(naam.length && i < words.length && numberHai(words[i])) break;
+    }
+    mile.push({name: (naam.join(" ") || pehleNaam.join(" ") || "Hisaab"), amount: amount});
+    pehleNaam = [];
+  }
+  return mile;
+}
+
+function numberNikalo(t){ return itemNikalo(t).map(x => x.amount); }
 
 function jodoList(name, amount, jawab){
   items.push({name:name, amount:amount});
@@ -102,86 +202,109 @@ function jodoList(name, amount, jawab){
 
 function hisaab(text){
   document.getElementById("suna").innerText = "Tumne bola: " + text;
-  let t = text.toLowerCase();
-  let nums = (t.match(/\d+(\.\d+)?/g) || []).map(Number);
+  let t = saafText(text);
+  let nums = numberNikalo(t);
   let a = nums[0], b = nums[1];
 
+  if(/list|लिस्ट/.test(t) && /kholo|खोलो|dikhao|दिखाओ/.test(t)){ listKholo(); bolo("List khul gayi"); return; }
+  if(/saaf|साफ/.test(t) && /karo|करो/.test(t)){ saafKaro(); return; }
+  if(/galat|गलत|hatao|हटाओ/.test(t)){ galatHatao(); return; }
   if(t.includes("total") || t.includes("कुल")){
     bolo("Aaj ka total " + total + " rupaye hai"); return;
   }
   if(nums.length === 0){ bolo("Samajh nahi aaya, dobara bolo"); return; }
 
-  // Percent: 500 ka 10 percent
-  if(nums.length >= 2 && (t.includes("percent") || t.includes("प्रतिशत") || t.includes("%"))){
+  if(nums.length >= 2 && /percent|प्रतिशत|%/.test(t)){
     let r = Math.round(a * b / 100);
     jodoList(a + " ka " + b + " percent", r, r + " hua"); return;
   }
-  // Varg / Square: 12 ka varg
-  if(t.includes("varg") || t.includes("वर्ग") || t.includes("square")){
-    let r = a * a;
-    jodoList(a + " ka varg", r, r + " hua"); return;
+  if(/varg|वर्ग|square/.test(t)){
+    let r = a * a; jodoList(a + " ka varg", r, r + " hua"); return;
   }
-  // Ghan / Cube: 5 ka ghan
-  if(t.includes("ghan") || t.includes("घन") || t.includes("cube")){
-    let r = a * a * a;
-    jodoList(a + " ka ghan", r, r + " hua"); return;
+  if(/ghan|घन|cube/.test(t)){
+    let r = a * a * a; jodoList(a + " ka ghan", r, r + " hua"); return;
   }
-  // Ausat / Average
-  if(nums.length >= 2 && (t.includes("ausat") || t.includes("औसत") || t.includes("average"))){
+  if(nums.length >= 2 && /ausat|औसत|average/.test(t)){
     let r = Math.round(nums.reduce((s,x)=>s+x,0) / nums.length);
     jodoList("Ausat", r, "Ausat " + r + " hai"); return;
   }
-  // Guna
-  if(nums.length >= 2 && (t.includes("guna") || t.includes("गुणा") || t.includes("multiply") || t.includes("x") || t.includes("*") || t.includes("times"))){
-    let r = a * b;
-    jodoList(a + " guna " + b, r, r + " ho gaye"); return;
+  if(nums.length >= 2 && /guna|गुणा|multiply|\*|times/.test(t)){
+    let r = a * b; jodoList(a + " guna " + b, r, r + " ho gaye"); return;
   }
-  // Bhaag
-  if(nums.length >= 2 && (t.includes("bhaag") || t.includes("भाग") || t.includes("divide") || t.includes("/") || t.includes("baanto") || t.includes("बांटो"))){
+  if(nums.length >= 2 && /bhaag|भाग|divide|\//.test(t)){
     if(b === 0){ bolo("Shunya se bhaag nahi hota"); return; }
     let r = Math.round((a / b) * 100) / 100;
     jodoList(a + " bhaag " + b, r, r + " aaya"); return;
   }
-  // Ghataana
-  if(nums.length >= 2 && (t.includes("gaye") || t.includes("गए") || t.includes("ghata") || t.includes("घटा") || t.includes("minus") || t.includes("kam") || t.includes("कम") || t.includes("me se") || t.includes("में से") || t.includes("-"))){
-    let r = a - b;
-    jodoList(a + " me se " + b + " gaye", r, r + " bache"); return;
+  if(nums.length >= 2 && /gaye|गए|ghata|घटा|minus|कम|me se|में से/.test(t)){
+    let r = a - b; jodoList(a + " me se " + b + " gaye", r, r + " bache"); return;
   }
-  // Aadha
-  if(t.includes("aadha") || t.includes("आधा") || t.includes("half")){
-    let r = a / 2;
-    jodoList(a + " ka aadha", r, r + " hua"); return;
+  if(/aadha|आधा|half/.test(t)){
+    let r = a / 2; jodoList(a + " ka aadha", r, r + " hua"); return;
   }
-  // Saamaan ki list / Jodna: 10 ka aalu, 20 ki pyaaz
-  let hisse = t.split(/,| aur | और | plus | jodo | जोड़ो /);
-  let jod = 0, mile = 0;
-  hisse.forEach(h => {
-    let m = h.match(/\d+(\.\d+)?/);
-    if(!m) return;
-    let amount = Number(m[0]);
-    let name = h.replace(/\d+(\.\d+)?/g,"").replace(/\b(ka|ki|ke|rupaye|rupya|rs|kitna|hua|hai|jod)\b/g,"").replace(/का|की|के|रुपये|कितना|हुआ|है/g,"").trim();
-    items.push({name: name || "Hisaab", amount: amount});
-    jod += amount; mile++;
-  });
-  if(mile === 0){ bolo("Samajh nahi aaya, dobara bolo"); return; }
-  total += jod; dikhao(); bolo(jod + " ho gaye");
+  // Saamaan wali list: jitne item, sab judenge
+  let mile = itemNikalo(t);
+  if(!mile.length){ bolo("Samajh nahi aaya, dobara bolo"); return; }
+  let jod = 0;
+  mile.forEach(x => { items.push(x); jod += x.amount; });
+  total += jod; dikhao();
+  bolo(mile.length > 1
+    ? mile.length + " cheezon ka total " + jod + " ho gaya"
+    : jod + " ho gaye");
 }
 
-function saafKaro(){
-  total = 0; items = []; dikhao(); bolo("Hisaab saaf ho gaya");
+function typeHisaab(){
+  let v = document.getElementById("typeInput").value.trim();
+  if(v){ hisaab(v); document.getElementById("typeInput").value = ""; }
 }
+document.getElementById("typeInput").addEventListener("keydown", e => {
+  if(e.key === "Enter") typeHisaab();
+});
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const micBtn = document.getElementById("mic");
 if(!SR){
-  document.getElementById("suna").innerText = "Chrome me kholo, ye browser nahi sun sakta";
+  document.getElementById("suna").innerText = "Chrome me kholo, ya neeche likh ke hisaab karo";
 } else {
   const rec = new SR();
   rec.lang = "hi-IN";
-  micBtn.onclick = () => { rec.start(); micBtn.classList.add("listening"); micBtn.innerHTML = "👂<br>Sun raha hu"; };
-  rec.onresult = e => hisaab(e.results[0][0].transcript);
-  rec.onend = () => { micBtn.classList.remove("listening"); micBtn.innerHTML = "🎤<br>Bolo"; };
-  rec.onerror = () => bolo("Awaaz saaf nahi aayi, dobara bolo");
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 5;
+  let sunaHua = "", timer = null, sunRaha = false;
+
+  micBtn.onclick = () => {
+    if(sunRaha){ rec.stop(); return; }
+    sunaHua = "";
+    try{ rec.start(); }catch(e){}
+  };
+  rec.onstart = () => {
+    sunRaha = true;
+    micBtn.classList.add("listening");
+    micBtn.innerHTML = "👂<br>Sun raha hu";
+    document.getElementById("suna").innerText = "Bolo... bolna band karoge to hisaab hoga";
+  };
+  rec.onresult = e => {
+    let live = "";
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      if(e.results[i].isFinal) sunaHua += " " + e.results[i][0].transcript;
+      else live += e.results[i][0].transcript;
+    }
+    document.getElementById("suna").innerText = "Sun raha hu: " + (sunaHua + " " + live).trim();
+    clearTimeout(timer);
+    timer = setTimeout(() => rec.stop(), 2500);
+  };
+  rec.onend = () => {
+    sunRaha = false;
+    micBtn.classList.remove("listening");
+    micBtn.innerHTML = "🎤<br>Bolo";
+    if(sunaHua.trim()) hisaab(sunaHua.trim());
+    sunaHua = "";
+  };
+  rec.onerror = e => {
+    if(e.error !== "aborted" && e.error !== "no-speech")
+      bolo("Awaaz saaf nahi aayi, dobara bolo");
+  };
 }
 dikhao();
 </script>
